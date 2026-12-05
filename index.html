@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAPON'S İMBISS 66 - GÖNN DİR | Köln</title>
+  <style>
+    :root {
+      --bg: #111315;
+      --card: #1b1f24;
+      --text: #f5f7fa;
+      --muted: #b0b7c3;
+      --accent: #f59e0b;
+      --accent-2: #ef4444;
+      --border: #2c323b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 48px; }
+    header { background: linear-gradient(180deg, #1d2229, var(--bg)); padding: 28px 18px 20px; text-align: center; border-bottom: 1px solid var(--border); }
+    .logo-wrap { width: 92px; height: 92px; margin: 0 auto 14px; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent); background: #22272e; display: flex; align-items: center; justify-content: center; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font-size: 1.55rem; letter-spacing: 0.5px; }
+    .sub { color: var(--accent); font-weight: 700; margin-top: 4px; }
+    .addr { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+    .container { max-width: 780px; margin: 0 auto; padding: 18px; }
+    .order-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .btn { display: block; text-align: center; text-decoration: none; padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; color: #fff; }
+    .btn-lieferando { background: #ff8000; }
+    .btn-wolt { background: #009de0; }
+    .btn-uber { background: #06c167; color: #09130d; }
+    .btn-maps { background: #2b313a; border: 1px solid var(--border); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 0.88rem; }
+    .tab.active { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+    .card-top { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+    .price { color: var(--accent); white-space: nowrap; }
+    .desc { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .hours { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 22px; }
+    .hours h2 { font-size: 1.1rem; margin-bottom: 10px; color: var(--accent); }
+    .hours-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #282e37; font-size: 0.92rem; }
+    .hours-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-wrap">
+      <img src="1000129796_5.jpg" alt="CAPON'S İMBISS 66 Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <span style="display:none; font-weight:800; color:#f59e0b; font-size:1.1rem;">C66</span>
+    </div>
+    <h1>CAPON'S İMBISS 66</h1>
+    <div class="sub">GÖNN DİR</div>
+    <div class="addr">Oskar-Jäger-Straße 52, 50825 Köln</div>
+  </header>
+
+  <main class="container">
+    <div class="order-grid">
+      <a class="btn btn-lieferando" href="https://www.lieferando.de" target="_blank" rel="noopener">Lieferando</a>
+      <a class="btn btn-wolt" href="https://wolt.com" target="_blank" rel="noopener">Wolt</a>
+      <a class="btn btn-uber" href="https://www.ubereats.com" target="_blank" rel="noopener">Uber Eats</a>
+      <a class="btn btn-maps" href="https://www.google.com/maps/search/?api=1&query=Oskar-J%C3%A4ger-Stra%C3%9Fe+52,+50825+K%C3%B6ln" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">Alle</button>
+      <button class="tab" data-cat="imbiss">Imbiss & Grill</button>
+      <button class="tab" data-cat="drinks">Getränke</button>
+    </div>
+
+    <div id="menu-list"></div>
+
+    <section class="hours">
+      <h2>Öffnungszeiten</h2>
+      <div class="hours-row"><span>Montag – Samstag</span><span>11:00 – 22:00</span></div>
+      <div class="hours-row"><span>Sonntag</span><span>Ruhetag / Nach Aushang</span></div>
+    </section>
+  </main>
+
+  <script>
+    const items = [
+      { cat: "imbiss", name: "Capon Spezial Teller", price: "12,90 €", desc: "Frisch gegrillt mit Beilage und hausgemachter Soße." },
+      { cat: "imbiss", name: "Gönn Dir Crispy Box", price: "9,50 €", desc: "Knusprige Stücke, Pommes und Dip nach Wahl." },
+      { cat: "imbiss", name: "Pommes Frites", price: "4,20 €", desc: "Goldgelb und knusprig serviert." },
+      { cat: "drinks", name: "Cola / Cola Zero / Fanta / Mezzo Mix", price: "2,80 €", desc: "Eiskalt serviert." },
+      { cat: "drinks", name: "Gazoz / Ayran / Wasser", price: "2,50 €", desc: "Erfrischend zum Essen." }
+    ];
+
+    const listEl = document.getElementById("menu-list");
+    const tabsEl = document.getElementById("tabs");
+
+    function render(cat) {
+      const filtered = cat === "all" ? items : items.filter(i => i.cat === cat);
+      listEl.innerHTML = filtered.map(i => `
+        <article class="card">
+          <div class="card-top"><span>${i.name}</span><span class="price">${i.price}</span></div>
+          <p class="desc">${i.desc}</p>
+        </article>
+      `).join("");
+    }
+
+    tabsEl.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tab")) return;
+      tabsEl.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      e.target.classList.add("active");
+      render(e.target.dataset.cat);
+    });
+
+    render("all");
+  </script>
+</body>
+</html>
